@@ -27,8 +27,9 @@ jobs:
           path: |
             ~/.buildozer
             .buildozer
-          key: buildozer-${{ runner.os }}-${{ hashFiles('buildozer.spec') }}
+          key: buildozer-v2-${{ runner.os }}-${{ hashFiles('buildozer.spec') }}
           restore-keys: |
+            buildozer-v2-${{ runner.os }}-
             buildozer-${{ runner.os }}-
 
       - name: Install system dependencies for Buildozer
@@ -42,10 +43,10 @@ jobs:
 
       - name: Build debug APK
         env:
-          # Принимаем лицензии Android SDK автоматически
           ANDROID_ACCEPT_SDK_LICENSE: "1"
         run: |
-          yes | buildozer android debug
+          set -o pipefail
+          (yes || true) | buildozer android debug
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
